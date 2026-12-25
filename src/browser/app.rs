@@ -54,8 +54,8 @@ use windows::Win32::UI::Controls::WM_MOUSELEAVE;
 use windows::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, DestroyWindow, DispatchMessageW, GetMessageW,
     GetSystemMetrics, GetWindowLongPtrW, IsIconic, IsZoomed, KillTimer, LoadCursorW,
-    PostQuitMessage, RegisterClassExW, SetCursor, SetTimer, SetWindowLongPtrW, SetWindowPos,
-    ShowWindow, TranslateMessage, CS_DBLCLKS, CS_HREDRAW, CS_VREDRAW, GWL_STYLE, HTBOTTOM,
+    PostMessageW, PostQuitMessage, RegisterClassExW, SetCursor, SetTimer, SetWindowLongPtrW,
+    SetWindowPos, ShowWindow, TranslateMessage, CS_DBLCLKS, CS_HREDRAW, CS_VREDRAW, GWL_STYLE, HTBOTTOM,
     HTBOTTOMLEFT, HTBOTTOMRIGHT, HTCAPTION, HTCLIENT, HTLEFT, HTRIGHT, HTTOP, HTTOPLEFT,
     HTTOPRIGHT, IDC_ARROW, IDC_IBEAM, MINMAXINFO, MSG, NCCALCSIZE_PARAMS, SM_CXFRAME,
     SM_CXPADDEDBORDER, SWP_FRAMECHANGED, SWP_NOOWNERZORDER, SWP_NOZORDER, SW_MAXIMIZE, SW_MINIMIZE,
@@ -271,30 +271,43 @@ impl BrowserApp {
             SetTimer(Some(hwnd), TIMER_TICK, 45, None);
         }
 
-        let urls = if initial_urls.is_empty() {
+        let restored_tabs: Vec<(String, bool, Option<String>)> = if initial_urls.is_empty() {
             if is_incognito {
-                vec![internal_url("incognito")]
+                vec![(internal_url("incognito"), false, None)]
             } else {
                 match self.profile_data.settings.startup_mode.as_str() {
                     "continue" if !self.profile_data.last_session.is_empty() => self
                         .profile_data
                         .last_session
                         .iter()
-                        .map(|s| s.url.clone())
+                        .map(|s| (s.url.clone(), s.pinned, s.group_id.clone()))
                         .collect(),
-                    "specific" => vec![resolve_omnibox_input(
-                        &self.profile_data.settings.startup_url,
-                        &self.profile_data.settings.search_engine,
+                    "specific" => vec![(
+                        resolve_omnibox_input(
+                            &self.profile_data.settings.startup_url,
+                            &self.profile_data.settings.search_engine,
+                        ),
+                        false,
+                        None,
                     )],
-                    _ => vec![internal_url("newtab")],
+                    _ => vec![(internal_url("newtab"), false, None)],
                 }
             }
         } else {
-            initial_urls
+            initial_urls.into_iter().map(|u| (u, false, None)).collect()
         };
 
-        for (i, u) in urls.into_iter().enumerate() {
-            self.create_tab(win_id, u, i == 0, None);
+        for (i, (u, pinned, group_id)) in restored_tabs.into_iter().enumerate() {
+            if let Some(tid) = self.create_tab(win_id, u, i == 0, None) {
+                if pinned || group_id.is_some() {
+                    if let Some(win) = self.windows.get_mut(&win_id) {
+                        if let Some(t) = win.tabs.iter_mut().find(|t| t.id == tid) {
+                            t.is_pinned = pinned;
+                            t.group_id = group_id;
+                        }
+                    }
+                }
+            }
         }
 
         if !is_incognito {
@@ -734,11 +747,12 @@ impl BrowserApp {
         if should_close_window {
             if let Some(win) = self.windows.get(&win_id) {
                 unsafe {
-                    let _ = DestroyWindow(win.hwnd);
+                    let _ = PostMessageW(Some(win.hwnd), WM_CLOSE, WPARAM(0), LPARAM(0));
                 }
             }
             return;
         }
+        self.save_session(win_id);
         if let Some(na) = next_active {
             self.activate_tab(win_id, &na);
         } else {
@@ -1544,7 +1558,7 @@ impl BrowserApp {
             PopupAction::OpenDevTools => self.handle_shortcut(win_id, "devtools"),
             PopupAction::ExitWindow => {
                 if let Some(win) = self.windows.get(&win_id) {
-                    unsafe { let _ = DestroyWindow(win.hwnd); }
+                    unsafe { let _ = PostMessageW(Some(win.hwnd), WM_CLOSE, WPARAM(0), LPARAM(0)); }
                 }
             }
             PopupAction::TabDuplicate(id) => {
@@ -1884,6 +1898,7 @@ impl BrowserApp {
                 }
                 if let Some((u, ti, fav)) = hist_rec {
                     self.record_history(win_id, &u, &ti, &fav);
+                    self.save_session(win_id);
                 }
                 self.invalidate_win(win_id);
             }
@@ -3006,7 +3021,7 @@ unsafe extern "system" fn main_wnd_proc(
                                 ChromeHit::WinMaximize => {
                                     let _ = ShowWindow(hwnd, if IsZoomed(hwnd).as_bool() { SW_RESTORE } else { SW_MAXIMIZE });
                                 }
-                                ChromeHit::WinClose => { let _ = DestroyWindow(hwnd); }
+                                ChromeHit::WinClose => { let _ = PostMessageW(Some(hwnd), WM_CLOSE, WPARAM(0), LPARAM(0)); }
                                 ChromeHit::NewTab => app.handle_shortcut(wid, "new_tab"),
                                 ChromeHit::TabClose(tid) => app.close_tab(wid, &tid),
                                 ChromeHit::TabAudio(tid) => app.handle_popup_action(wid, PopupAction::TabMute(tid)),
