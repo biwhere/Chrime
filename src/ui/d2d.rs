@@ -561,7 +561,7 @@ impl D2dResources {
         }
     }
 
-    /// Unified Lucide-style crisp vector stroke icons (zero emojis anywhere in Chrime V2)
+    /// Unified Lucide-style crisp vector stroke icons (zero emojis anywhere in Chrime)
     pub fn draw_icon(
         &self,
         rt: &ID2D1RenderTarget,

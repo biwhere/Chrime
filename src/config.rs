@@ -68,13 +68,13 @@ pub fn find_search_engine(id: &str) -> &'static SearchEngine {
         .unwrap_or(&SEARCH_ENGINES[0])
 }
 
-/// Mirror Google Chrome's `%LOCALAPPDATA%\Chrime V2\User Data` layout
+/// Mirror Google Chrome's `%LOCALAPPDATA%\Chrime\User Data` layout
 pub fn user_data_dir() -> PathBuf {
     let base = std::env::var_os("LOCALAPPDATA")
         .map(PathBuf::from)
         .or_else(|| UserDirs::new().map(|u| u.home_dir().join("AppData").join("Local")))
         .unwrap_or_else(|| PathBuf::from("."));
-    let dir = base.join("Chrime V2").join("User Data");
+    let dir = base.join("Chrime").join("User Data");
     let _ = std::fs::create_dir_all(&dir);
     dir
 }

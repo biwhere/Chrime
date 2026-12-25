@@ -74,7 +74,7 @@ pub fn render_version_html(theme: &str) -> String {
 <div class="topbar"><div class="topbar-title">{ico_info}<span>About Chrime</span></div></div>
 <div class="container">
   <div class="card">
-    <div class="row"><div class="row-main"><div class="row-title">Chrime V2</div><div class="row-sub mono" id="verStr">{ver}</div></div></div>
+    <div class="row"><div class="row-main"><div class="row-title">Chrime</div><div class="row-sub mono" id="verStr">{ver}</div></div></div>
     <div class="row"><div class="row-main"><div class="row-title">Chromium Runtime</div><div class="row-sub mono" id="engVer">Loading...</div></div></div>
     <div class="row"><div class="row-main"><div class="row-title">Browser Chrome UI</div><div class="row-sub">Native Rust Win32 + Direct2D / DirectWrite / WIC (zero WebView UI overhead)</div></div></div>
     <div class="row"><div class="row-main"><div class="row-title">Design Direction</div><div class="row-sub">Graphite &amp; Forged Copper</div></div></div>

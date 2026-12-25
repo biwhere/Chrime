@@ -19,7 +19,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     WS_POPUP,
 };
 
-const STATUS_CLASS: &str = "ChrimeV2StatusBubble";
+const STATUS_CLASS: &str = "ChrimeStatusBubble";
 
 struct StatusState {
     d2d: Rc<D2dResources>,

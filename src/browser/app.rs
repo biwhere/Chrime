@@ -66,7 +66,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     WS_CLIPCHILDREN, WS_OVERLAPPEDWINDOW, WS_POPUP,
 };
 
-const MAIN_CLASS: &str = "ChrimeV2BrowserWindow";
+const MAIN_CLASS: &str = "ChrimeBrowserWindow";
 const TIMER_TICK: usize = 77;
 const SIDE_PANEL_TAB_ID: &str = "__sidepanel__";
 

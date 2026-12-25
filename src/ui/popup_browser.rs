@@ -36,7 +36,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     WNDCLASSEXW, WS_CLIPCHILDREN, WS_OVERLAPPEDWINDOW,
 };
 
-const POPUP_BROWSER_CLASS: &str = "ChrimeV2PopupBrowserWindow";
+const POPUP_BROWSER_CLASS: &str = "ChrimePopupBrowserWindow";
 
 struct PopupBrowserState {
     d2d: Rc<D2dResources>,

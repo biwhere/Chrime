@@ -2,7 +2,7 @@
 name = "chrime"
 version = "2.0.0"
 edition = "2021"
-description = "Chrime V2 — Native Rust browser modeled after Google Chrome (Win32 + Direct2D/DirectWrite + Direct Chromium WebView2 COM)"
+description = "Chrime — Native Rust browser modeled after Google Chrome (Win32 + Direct2D/DirectWrite + Direct Chromium WebView2 COM)"
 license = "MIT"
 
 [[bin]]

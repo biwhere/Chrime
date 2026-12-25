@@ -238,7 +238,7 @@ function render() {{
     <div class="card">
       <div class="row">
         <div class="row-main">
-          <div class="row-title">Chrime V2</div>
+          <div class="row-title">Chrime</div>
           <div class="row-sub mono">v2.0.0 · Native Rust Win32 + Direct2D/DirectWrite + Direct WebView2 COM</div>
         </div>
         <button class="btn" onclick="send({{cmd:'navigate',url:'chrime://version'}})">Details</button>

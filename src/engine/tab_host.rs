@@ -443,8 +443,8 @@ pub fn build_tab_init_script(ext_js: &str, ext_css: &str) -> String {
     let css_json = serde_json::to_string(ext_css).unwrap_or_else(|_| "\"\"".into());
     format!(
         r#"(function() {{
-  if (window.__chrimeV2Init) return;
-  window.__chrimeV2Init = true;
+  if (window.__chrimeInit) return;
+  window.__chrimeInit = true;
   const post = (obj) => {{
     try {{ window.chrome && window.chrome.webview && window.chrome.webview.postMessage(JSON.stringify(obj)); }} catch (_) {{}}
   }};

@@ -1,4 +1,4 @@
-/// Unified Lucide-style line icon library for Chrime V2 WebUI pages (`chrime://`).
+/// Unified Lucide-style line icon library for Chrime WebUI pages (`chrime://`).
 pub fn icons_js() -> &'static str {
     r#"const ICONS = {
   brand: `<svg viewBox="0 0 24 24" class="ico-brand" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3.1-6.8"/><circle cx="12" cy="12" r="3.4" fill="var(--accent)" stroke="none"/></svg>`,

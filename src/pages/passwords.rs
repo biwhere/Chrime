@@ -21,7 +21,7 @@ pub fn render_html(theme: &str) -> String {
 </div>
 <div class="container">
   <div class="card" style="padding:12px 20px;font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:10px">
-    {ico_lock}<span>Credentials are stored locally inside your Chrime V2 profile directory</span>
+    {ico_lock}<span>Credentials are stored locally inside your Chrime profile directory</span>
   </div>
   <div id="list"></div>
 </div>

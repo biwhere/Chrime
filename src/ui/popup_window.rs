@@ -30,7 +30,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 
 pub const WM_APP_POPUP_ACTION: u32 = WM_APP + 101;
-const POPUP_CLASS: &str = "ChrimeV2NativePopup";
+const POPUP_CLASS: &str = "ChrimeNativePopup";
 const TIMER_CARET: usize = 91;
 
 #[derive(Debug, Clone)]

@@ -7,7 +7,7 @@ fn main() {
         res.set_icon("assets/chrime.ico");
         res.set_manifest_file("assets/chrime.manifest");
         res.set("ProductName", "Chrime Browser");
-        res.set("FileDescription", "Chrime V2 Browser");
+        res.set("FileDescription", "Chrime Browser");
         res.set("OriginalFilename", "chrime.exe");
         res.set("LegalCopyright", "Chrime Browser");
         if let Err(e) = res.compile() {

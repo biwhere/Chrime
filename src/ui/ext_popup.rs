@@ -36,7 +36,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     WM_KEYDOWN, WM_PAINT, WM_SIZE, WNDCLASSEXW, WS_CLIPCHILDREN, WS_EX_TOOLWINDOW, WS_POPUP,
 };
 
-const EXT_POPUP_CLASS: &str = "ChrimeV2ExtPopupWindow";
+const EXT_POPUP_CLASS: &str = "ChrimeExtPopupWindow";
 const DEFAULT_W_DIP: f32 = 360.0;
 const DEFAULT_H_DIP: f32 = 480.0;
 const MIN_W_DIP: f32 = 240.0;
