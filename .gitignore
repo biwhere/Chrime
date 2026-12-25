@@ -1,0 +1,14 @@
+# Rust build artifacts
+/target/
+*.pdb
+*.d
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local runtime profile data
+/chrime_data/
+/chromers_data/
